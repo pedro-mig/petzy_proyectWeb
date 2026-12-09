@@ -1,0 +1,45 @@
+
+/* ==========================================
+   PERFIL DE USUARIO
+========================================== */
+
+#perfilPage .card {
+    border: 1px solid #e8e8e8;
+}
+
+#perfilPage .form-control {
+    padding: 10px 12px;
+    border-radius: 6px;
+}
+
+#perfilPage .form-control:focus {
+    border-color: #3F6655;
+    box-shadow: 0 0 0 0.2rem rgba(63, 102, 85, 0.15);
+}
+
+#perfilPage .nav-link {
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+#perfilPage .nav-link:not(.active):hover {
+    background-color: #f1f4f1;
+}
+
+#perfilPage .btn-accion {
+    background-color: #3F6655;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+}
+
+#perfilPage .btn-accion:hover {
+    background-color: #304e40;
+    color: white;
+}
+
+#perfilPage .btn-accion:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}

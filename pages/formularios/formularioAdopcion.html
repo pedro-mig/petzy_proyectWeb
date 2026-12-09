@@ -1,0 +1,100 @@
+<section id="publicarAdopcion" class="py-5" data-init="iniciarPublicarAdopcion">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="text-center mb-3 fw-bold text-success">Registrar adopción</h2>
+
+                        <p class="text-center text-muted mb-4">
+                            Completa los datos de tu mascota para publicar la adopción.
+                        </p>
+
+                        <!-- Alertas -->
+                        <div id="pubError" class="alert alert-danger d-none" role="alert"></div>
+                        <div id="pubMensaje" class="alert alert-success d-none" role="alert"></div>
+
+                        <form id="formPublicarAdopcion" novalidate>
+                            
+                            <!-- Nombre -->
+                            <div class="mb-3">
+                                <label for="pubNombre" class="form-label">Nombre de la mascota</label>
+                                <input type="text" class="form-control" id="pubNombre" name="nombre" placeholder="Ej. Max" required>
+                            </div>
+
+                            <!-- Especie y sexo -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-6">
+                                    <label for="pubEspecie" class="form-label">Especie</label>
+                                    <select class="form-select" id="pubEspecie" name="especie" required>
+                                        <option value="Perro">Perro</option>
+                                        <option value="Gato">Gato</option>
+                                        <option value="Otro">Otro</option>
+                                    </select>
+                                </div>
+                                <div class="col-6">
+                                    <label for="pubSexo" class="form-label">Sexo</label>
+                                    <select class="form-select" id="pubSexo" name="sexo" required>
+                                        <option value="" disabled selected>Selecciona</option>
+                                        <option value="Macho">Macho</option>
+                                        <option value="Hembra">Hembra</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Raza -->
+                            <div class="mb-3">
+                                <label for="pubRaza" class="form-label">Raza</label>
+                                <input type="text" class="form-control" id="pubRaza" name="raza" placeholder="Ej. Labrador">
+                            </div>
+
+                            <!-- Edad y tamaño -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-6">
+                                    <label for="pubEdad" class="form-label">Edad</label>
+                                    <input type="text" class="form-control" id="pubEdad" name="edad" placeholder="Ej. 2 años">
+                                </div>
+                                <div class="col-6">
+                                    <label for="pubTamano" class="form-label">Tamaño</label>
+                                    <select class="form-select" id="pubTamano" name="tamano" required>
+                                        <option value="Pequeño">Pequeño</option>
+                                        <option value="Mediano" selected>Mediano</option>
+                                        <option value="Grande">Grande</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Ubicación -->
+                            <div class="mb-3">
+                                <label for="pubUbicacion" class="form-label">Ubicación</label>
+                                <input type="text" class="form-control" id="pubUbicacion" name="ubicacion" placeholder="Ciudad">
+                            </div>
+
+                            <!-- Descripción -->
+                            <div class="mb-3">
+                                <label for="pubDescripcion" class="form-label">Descripción</label>
+                                <textarea class="form-control" id="pubDescripcion" name="descripcion" rows="3" placeholder="Carácter, salud, vacunas, cuidados que necesita..."></textarea>
+                            </div>
+
+                            <!-- Imagen -->
+                            <div class="mb-4">
+                                <label for="pubImagen" class="form-label">Foto de la mascota</label>
+                                <input type="file" class="form-control" id="pubImagen" name="imagen" accept="image/*" required>
+                                <small class="text-muted">Máximo 5 MB. Formatos permitidos: JPG, PNG, WEBP.</small>
+                            </div>
+
+                            <!-- Botón -->
+                            <button type="submit" class="btn btn-success w-100" id="btnPublicar">
+                                Publicar adopción
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<script src="../../js/formularioAdopcion.js" defer></script>

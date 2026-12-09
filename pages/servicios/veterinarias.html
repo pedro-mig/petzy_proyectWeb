@@ -1,0 +1,122 @@
+<section id="veterinarias" class="py-5" data-init="iniciarVeterinarias">
+
+    <style>
+        #veterinarias .imagen-veterinaria {
+            height: 220px;
+            object-fit: cover;
+            width: 100%;
+        }
+        #veterinarias .imagen-vacia {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 600;
+            color: #3F6655;
+            background: #e9f0ec;
+            border-radius: .375rem;
+        }
+        #veterinarias .vet-card {
+            border-bottom: 1px solid #dee2e6;
+        }
+        #veterinarias .vet-card:last-child {
+            border-bottom: 0;
+        }
+        #veterinarias .badge-especialidad {
+            font-weight: 500;
+            font-size: .75rem;
+        }
+        #veterinarias .vet-sin-imagen {
+            object-fit: cover;
+        }
+    </style>
+
+    <div class="container">
+
+        <div class="mb-4">
+            <h1 class="fw-bold text-success">Veterinarias</h1>
+            <p class="text-muted">
+                Encuentra veterinarias para el cuidado y atención de tu mascota.
+            </p>
+        </div>
+
+        <!-- BUSCADOR Y FILTRO -->
+        <div class="row g-3 mb-5">
+
+            <div class="col-12 col-md-7">
+                <div class="input-group">
+                    <input type="text"
+                           class="form-control"
+                           id="vetBuscador"
+                           placeholder="Buscar veterinaria por nombre o dirección..."
+                           autocomplete="off">
+                    <button class="btn btn-outline-secondary"
+                            type="button"
+                            id="vetLimpiar"
+                            aria-label="Limpiar búsqueda">
+                        Limpiar
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-5">
+                <label for="vetEspecialidad" class="visually-hidden">Especialidad</label>
+                <select class="form-select" id="vetEspecialidad">
+                    <option value="todas">Todas las especialidades</option>
+                    <option value="consulta">Consulta veterinaria</option>
+                    <option value="vacunacion">Vacunación</option>
+                    <option value="cirugia">Cirugía</option>
+                    <option value="estetica">Estética y baño</option>
+                    <option value="emergencias">Emergencias</option>
+                    <option value="hospitalizacion">Hospitalización</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- MENSAJES DE ESTADO -->
+        <div id="vetSinResultados" class="text-center py-5 d-none">
+            <p class="h5 mb-2" id="vetSinResultadosTitulo"></p>
+            <p class="text-body-secondary mb-0" id="vetSinResultadosTexto"></p>
+        </div>
+
+        <div id="vetError" class="alert alert-danger d-none flex-wrap justify-content-between align-items-center gap-2" role="alert">
+            <span>No pudimos cargar las veterinarias. Revisa tu conexión e inténtalo de nuevo.</span>
+            <button type="button" class="btn btn-danger btn-sm" id="vetReintentar">Reintentar</button>
+        </div>
+
+        <div id="vetCargando" class="text-center py-5">
+            <div class="spinner-border text-success" role="status">
+                <span class="visually-hidden">Cargando veterinarias...</span>
+            </div>
+            <p class="text-muted mt-2 mb-0">Cargando veterinarias...</p>
+        </div>
+
+        <!-- LISTA DINÁMICA -->
+        <div id="vetLista"></div>
+
+    </div>
+
+    <!-- MODAL COMPARTIDO -->
+    <div class="modal fade" id="vetModal" tabindex="-1" aria-labelledby="vetModalTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="vetModalTitulo">Veterinaria</h5>
+                        <small class="text-muted" id="vetModalSubtitulo"></small>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body" id="vetModalContenido"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<script src="../../js/veterinarias.js" defer></script>

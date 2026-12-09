@@ -1,0 +1,75 @@
+<div class="container d-flex justify-content-center align-items-center py-5">
+
+    <div class="card shadow p-4" style="width: 100%; max-width: 400px;">
+
+        <h3 class="text-center mb-4">Crear Cuenta</h3>
+
+        <form id="formRegistro" novalidate>
+
+            <div class="mensaje text-center mb-3" role="alert"></div>
+
+            <div class="mb-3">
+                <label for="regNombre" class="form-label">Nombre</label>
+                <input type="text" class="form-control" id="regNombre" name="nombre"
+                       placeholder="Ingresa tu nombre" autocomplete="given-name"
+                       maxlength="100" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="regApellidos" class="form-label">Apellidos</label>
+                <input type="text" class="form-control" id="regApellidos" name="apellidos"
+                       placeholder="Ingresa tus apellidos" autocomplete="family-name"
+                       maxlength="150" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="regTelefono" class="form-label">Número de teléfono</label>
+                <input type="tel" class="form-control" id="regTelefono" name="telefono"
+                       placeholder="10 dígitos" autocomplete="tel"
+                       inputmode="numeric" maxlength="20" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="regEmail" class="form-label">Correo Gmail</label>
+                <input type="email" class="form-control" id="regEmail" name="email"
+                       placeholder="tucorreo@gmail.com" autocomplete="username"
+                       maxlength="255" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="regPassword" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="regPassword" name="password"
+                       placeholder="Mínimo 6 caracteres" autocomplete="new-password"
+                       minlength="6" maxlength="72" required>
+            </div>
+
+            <div class="mb-4">
+                <label for="regConfirmar" class="form-label">Confirmar contraseña</label>
+                <input type="password" class="form-control" id="regConfirmar" name="confirmarPassword"
+                       placeholder="Vuelve a escribir tu contraseña" autocomplete="new-password"
+                       minlength="6" maxlength="72" required>
+            </div>
+
+            <div class="d-grid mb-3">
+                <button type="submit" id="btnRegistro" class="btn btn-primary">
+                    Crear Cuenta
+                </button>
+            </div>
+
+            <hr>
+
+            <div class="text-center">
+                <p class="mb-2">¿Ya tienes una cuenta?</p>
+
+                <a href="#"
+                   onclick="cargarPagina('pages/formularios/login.html'); return false;"
+                   class="btn btn-outline-success w-100">
+                    Iniciar Sesión
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

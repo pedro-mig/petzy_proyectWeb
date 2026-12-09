@@ -1,0 +1,47 @@
+<div class="container d-flex justify-content-center align-items-center py-5">
+
+    <div class="card shadow p-4" style="width: 100%; max-width: 400px;">
+
+        <h3 class="text-center mb-4">Iniciar Sesión</h3>
+
+        <form id="formLogin" novalidate>
+
+            <div class="mensaje text-center mb-3" role="alert"></div>
+
+            <div class="mb-3">
+                <label for="loginEmail" class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" id="loginEmail" name="email"
+                       placeholder="tucorreo@gmail.com" autocomplete="username"
+                       maxlength="255" required>
+            </div>
+
+            <div class="mb-4">
+                <label for="loginPassword" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="loginPassword" name="password"
+                       placeholder="Ingresa tu contraseña" autocomplete="current-password"
+                       maxlength="72" required>
+            </div>
+
+            <div class="d-grid mb-3">
+                <button type="submit" id="btnLogin" class="btn btn-primary">
+                    Iniciar Sesión
+                </button>
+            </div>
+
+            <hr>
+
+            <div class="text-center">
+                <p class="mb-2">¿Todavía no tienes una cuenta?</p>
+
+                <a href="#"
+                   onclick="cargarPagina('pages/formularios/registro.html'); return false;"
+                   class="btn btn-outline-success w-100">
+                    Crear una cuenta
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

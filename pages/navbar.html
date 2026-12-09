@@ -1,0 +1,230 @@
+<nav class="navbar navbar-expand-lg navbar-light sticky-top"
+     style="background: #bebebc; border-bottom: 1px solid #ddd;">
+
+    <div class="container">
+
+        <!-- LOGO -->
+        <a class="navbar-brand fw-bold d-flex align-items-center"
+           href="#"
+           onclick="cargarPagina('pages/inicio.html'); return false;"
+           style="color: #26332D;">
+
+            <img src="assets/logo.png"
+                 alt="Logo PETZY"
+                 style="height: 40px; width: auto; margin-right: 10px;">
+
+            <span>PETZY</span>
+
+        </a>
+
+        <!-- BOTÓN RESPONSIVE -->
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal"
+                aria-expanded="false"
+                aria-label="Mostrar menú">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <!-- MENÚ -->
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+
+            <ul class="navbar-nav ms-auto">
+
+                <!-- INICIO -->
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="#"
+                       onclick="cargarPagina('pages/inicio.html'); return false;">
+                        Inicio
+                    </a>
+                </li>
+
+                <!-- ADOPCIÓN -->
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link dropdown-toggle"
+                       href="#"
+                       id="menuAdopcion"
+                       role="button"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                        Adopción
+                    </a>
+
+                    <ul class="dropdown-menu"
+                        aria-labelledby="menuAdopcion">
+
+                        <li>
+                            <a class="dropdown-item" href="#"
+                               onclick="cargarPagina('pages/adopcion/adopcion_perros.html'); return false;">
+                                Perros
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="#"
+                               onclick="cargarPagina('pages/adopcion/adopcion_gatos.html'); return false;">
+                                Gatos
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="#"
+                               onclick="cargarPagina('pages/adopcion/adopcion_otros.html'); return false;">
+                                Otros animales
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="#"
+                               onclick="cargarPaginaProtegida('pages/formularios/formularioAdopcion.html'); return false;">
+                                Dar en adopción
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <!-- MASCOTAS PERDIDAS -->
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link dropdown-toggle"
+                       href="#"
+                       id="menuPerdidos"
+                       role="button"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                        Mascotas perdidas
+                    </a>
+
+                    <ul class="dropdown-menu"
+                        aria-labelledby="menuPerdidos">
+
+                        <li>
+                            <a class="dropdown-item" href="#"
+                               onclick="cargarPagina('pages/encontradas.html'); return false;">
+                                Mascotas encontradas
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="#"
+                               onclick="cargarPagina('pages/Perdidos.html'); return false;">
+                                Buscar mascota
+                            </a>
+                        </li>
+
+                        <a class="dropdown-item" href="#" onclick="cargarPaginaProtegida('pages/formularios/formularioPerdida.html'); return false;"
+                                class="btn btn-success">
+                            Reportar mascota perdida   
+                        </a>
+
+                    </ul>
+
+                </li>
+
+                <!-- TIENDA -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#"
+                       onclick="cargarPagina('pages/tienda.html'); return false;">
+                        Tienda
+                    </a>
+                </li>
+
+                <!-- SERVICIOS -->
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link dropdown-toggle"
+                       href="#"
+                       id="menuServicios"
+                       role="button"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                        Servicios
+                    </a>
+
+                    <ul class="dropdown-menu"
+                        aria-labelledby="menuServicios">
+
+                        <li>
+                            <a href="#" class="dropdown-item" onclick="cargarPagina('pages/servicios/veterinarias.html'); return false;">
+                                Veterinarias
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="#"
+                               onclick="cargarPagina('pages/servicios/refugios.html'); return false;">
+                                Refugios
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <!-- PERFIL (oculto hasta iniciar sesión; lo muestra actualizarNavbar) -->
+                <li class="nav-item d-none" id="navPerfil">
+                    <a class="nav-link" href="#"
+                       onclick="cargarPaginaProtegida('pages/perfil.html'); return false;">
+                        Perfil
+                    </a>
+                </li>
+
+                <!-- SIN SESIÓN: iniciar sesión / registrarse -->
+                <li class="nav-item ms-lg-2 d-none" id="navInvitado">
+
+                    <a class="nav-link btn btn-sm btn-accion"
+                       href="#"
+                       onclick="cargarPagina('pages/formularios/login.html'); return false;">
+                        Iniciar sesión/Registrarse
+                    </a>
+
+                </li>
+
+                <!-- CON SESIÓN: nombre del usuario y cerrar sesión -->
+                <li class="nav-item dropdown ms-lg-2 d-none" id="navUsuario">
+
+                    <a class="nav-link dropdown-toggle"
+                       href="#"
+                       id="menuUsuario"
+                       role="button"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                        <span id="navNombre"></span>
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end"
+                        aria-labelledby="menuUsuario">
+
+                        <li>
+                            <a class="dropdown-item" href="#"
+                               onclick="cargarPaginaProtegida('pages/perfil.html'); return false;">
+                                Mi perfil
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="#"
+                               onclick="cerrarSesion(); return false;">
+                                Cerrar sesión
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>

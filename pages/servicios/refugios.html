@@ -1,0 +1,116 @@
+<section id="refugios" class="py-5" data-init="iniciarRefugios">
+
+    <style>
+        #refugios .imagen-refugio {
+            height: 220px;
+            object-fit: cover;
+            width: 100%;
+        }
+        #refugios .imagen-vacia {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 600;
+            color: #3F6655;
+            background: #e9f0ec;
+            border-radius: .375rem;
+        }
+        #refugios .refugio-card {
+            border-bottom: 1px solid #dee2e6;
+        }
+        #refugios .refugio-card:last-child {
+            border-bottom: 0;
+        }
+        #refugios .badge-animal {
+            font-weight: 500;
+            font-size: .75rem;
+        }
+    </style>
+
+    <div class="container">
+
+        <div class="mb-4">
+            <h1 class="fw-bold text-success">Refugios</h1>
+            <p class="text-muted">
+                Conoce refugios donde puedes adoptar o apoyar a animales en resguardo.
+            </p>
+        </div>
+
+        <!-- BUSCADOR Y FILTRO -->
+        <div class="row g-3 mb-5">
+
+            <div class="col-12 col-md-7">
+                <div class="input-group">
+                    <input type="text"
+                           class="form-control"
+                           id="refBuscador"
+                           placeholder="Buscar refugio por nombre o dirección..."
+                           autocomplete="off">
+                    <button class="btn btn-outline-secondary"
+                            type="button"
+                            id="refLimpiar"
+                            aria-label="Limpiar búsqueda">
+                        Limpiar
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-5">
+                <label for="refTipoAnimal" class="visually-hidden">Tipo de animal</label>
+                <select class="form-select" id="refTipoAnimal">
+                    <option value="todos">Todos los animales</option>
+                    <option value="perros">Perros</option>
+                    <option value="gatos">Gatos</option>
+                    <option value="otros">Otras especies</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- MENSAJES DE ESTADO -->
+        <div id="refSinResultados" class="text-center py-5 d-none">
+            <p class="h5 mb-2" id="refSinResultadosTitulo"></p>
+            <p class="text-body-secondary mb-0" id="refSinResultadosTexto"></p>
+        </div>
+
+        <div id="refError" class="alert alert-danger d-none flex-wrap justify-content-between align-items-center gap-2" role="alert">
+            <span>No pudimos cargar los refugios. Revisa tu conexión e inténtalo de nuevo.</span>
+            <button type="button" class="btn btn-danger btn-sm" id="refReintentar">Reintentar</button>
+        </div>
+
+        <div id="refCargando" class="text-center py-5">
+            <div class="spinner-border text-success" role="status">
+                <span class="visually-hidden">Cargando refugios...</span>
+            </div>
+            <p class="text-muted mt-2 mb-0">Cargando refugios...</p>
+        </div>
+
+        <!-- LISTA DINÁMICA -->
+        <div id="refLista"></div>
+
+    </div>
+
+    <!-- MODAL COMPARTIDO -->
+    <div class="modal fade" id="refModal" tabindex="-1" aria-labelledby="refModalTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="refModalTitulo">Refugio</h5>
+                        <small class="text-muted" id="refModalSubtitulo"></small>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body" id="refModalContenido"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<script src="../../js/refugios.js" defer></script>

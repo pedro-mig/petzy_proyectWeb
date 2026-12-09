@@ -1,0 +1,180 @@
+<section id="perdidos" class="py-5" data-init="iniciarPerdidos">
+
+    <style>
+        /* --- ESTILOS BASADOS EN ADOPCION_GATOS --- */
+        #perdidos {
+            --ad-verde: #3F6655;
+            --ad-verde-oscuro: #2f4f40;
+            --ad-suave: #e9f0ec;
+            --ad-tinta: #1c2a23;
+            --ad-gris: #5b6862;
+            --ad-linea: #dbe4df;
+            color: var(--ad-tinta);
+        }
+        #perdidos a:focus-visible, #perdidos button:focus-visible, #perdidos input:focus-visible {
+            outline: 3px solid #0d6efd; outline-offset: 2px;
+        }
+        #perdidos .ad-eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ad-verde); margin: 0 0 .5rem; }
+        #perdidos .ad-titulo { font-size: clamp(1.75rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.12; margin: 0 0 .75rem; }
+        #perdidos .ad-intro { max-width: 60ch; color: var(--ad-gris); margin: 0; }
+        
+        /* HERRAMIENTAS Y BUSCADOR */
+        #perdidos .ad-herramientas { border-top: 1px solid var(--ad-linea); border-bottom: 1px solid var(--ad-linea); padding: 1.25rem 0 1.4rem; margin: 2rem 0 1.25rem; }
+        #perdidos .ad-busqueda { position: relative; }
+        #perdidos .ad-busqueda .ad-icono { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); color: var(--ad-gris); pointer-events: none; }
+        #perdidos .ad-busqueda .form-control { padding: .7rem 2.75rem .7rem 2.6rem; border-color: var(--ad-linea); border-radius: 10px; }
+        #perdidos .ad-busqueda .form-control:focus { border-color: var(--ad-verde); box-shadow: 0 0 0 .2rem rgba(63,102,85,.18); }
+        #perdidos .ad-borrar { position: absolute; right: .35rem; top: 50%; transform: translateY(-50%); }
+        
+        /* FILTROS Y CHIPS */
+        #perdidos .ad-filtros { display: flex; flex-wrap: wrap; gap: 0 2.5rem; }
+        #perdidos .ad-grupo-titulo { font-size: .8125rem; font-weight: 600; color: var(--ad-gris); margin: 1.1rem 0 .5rem; }
+        #perdidos .ad-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+        
+        /* ADAPTACIÓN PARA LOS BOTONES QUE GENERA EL JS EN #pTipos */
+        #perdidos #pTipos .btn { 
+            background: #fff; 
+            border: 1px solid var(--ad-linea); 
+            color: var(--ad-tinta); 
+            border-radius: 999px; 
+            padding: .35rem .9rem; 
+            font-size: .875rem; 
+            line-height: 1.3; 
+            transition: border-color .15s, background-color .15s, color .15s;
+            margin: 0 !important;
+            box-shadow: none !important;
+        }
+        #perdidos #pTipos .btn:hover { border-color: var(--ad-verde); }
+        #perdidos #pTipos .btn.active,
+        #perdidos #pTipos .btn[aria-pressed="true"] {
+            background: var(--ad-verde) !important; 
+            border-color: var(--ad-verde) !important; 
+            color: #fff !important;
+        }
+
+        /* --- ESTILOS ORIGINALES PARA TUS TARJETAS Y MODAL (Se mantienen) --- */
+        #perdidos .titulo-serif { font-family: Georgia, 'Times New Roman', serif; letter-spacing: .01em; }
+        #perdidos .tarjeta { transition: box-shadow .15s ease; }
+        #perdidos .tarjeta:hover { box-shadow: var(--bs-box-shadow) !important; }
+        @media (prefers-reduced-motion: reduce) { #perdidos .tarjeta { transition: none; } }
+    </style>
+
+    <div class="container">
+
+        <!-- NUEVO ENCABEZADO ESTILO ADOPCIONES -->
+        <header>
+            <p class="ad-eyebrow">Búsqueda</p>
+            <h2 class="ad-titulo">Mascotas perdidas</h2>
+            <p class="ad-intro">
+                Cada aviso es una familia esperando buenas noticias. Entre todos podemos ayudarlos a volver a casa.
+            </p>
+        </header>
+
+        <!-- AYUDA (descartable) -->
+        <div class="alert alert-success alert-dismissible fade show small rounded-3 mt-4" role="note">
+            <strong>¿Viste a una mascota que parece perdida?</strong>
+            Gracias por querer ayudar. Abre su aviso, mira el último lugar donde se vio y copia
+            el contacto de su familia. Si puedes, una foto y el lugar donde la viste ayudan muchísimo.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar sugerencia"></button>
+        </div>
+
+        <!-- NUEVA BARRA DE FILTROS Y BÚSQUEDA ESTILO ADOPCIONES -->
+        <div class="ad-herramientas" role="region" aria-label="Buscar y filtrar">
+            <form role="search" onsubmit="return false">
+                <label for="buscarMascota" class="visually-hidden">¿A quién buscas?</label>
+                <div class="ad-busqueda">
+                    <svg class="ad-icono" viewBox="0 0 24 24" width="18" height="18"
+                         fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="6.5"/>
+                        <path d="M16 16l4.5 4.5"/>
+                    </svg>
+                    <input id="buscarMascota" type="search" class="form-control"
+                           placeholder="Nombre, raza o cómo es (pulsa / para buscar)"
+                           autocomplete="off">
+                    <button type="button" id="borrarBusqueda"
+                            class="ad-borrar btn btn-sm btn-link text-secondary text-decoration-none d-none"
+                            aria-label="Borrar búsqueda">×</button>
+                </div>
+            </form>
+
+            <div class="ad-filtros">
+                <!-- Filtro Tipo (El JS inyecta los botones aquí) -->
+                <div>
+                    <p class="ad-grupo-titulo" id="etiqueta-tipo">¿Qué animalito?</p>
+                    <div class="ad-chips" role="group" aria-labelledby="etiqueta-tipo" id="pTipos"></div>
+                </div>
+
+                <!-- Filtro Ordenar -->
+                <div>
+                    <label class="ad-grupo-titulo d-block" for="ordenAvisos">Ordenar</label>
+                    <select id="ordenAvisos" class="form-select" style="border-color: var(--ad-linea); border-radius: 8px; padding: .35rem .9rem; font-size: .875rem; width: auto; min-width: 200px; color: var(--ad-tinta);">
+                        <option value="recientes">Más recientes primero</option>
+                        <option value="antiguos">Más antiguos primero</option>
+                        <option value="nombre">Nombre: de la A a la Z</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- ERROR (Se mantiene igual) -->
+        <div id="pError" class="alert alert-danger rounded-3 d-none flex-wrap justify-content-between align-items-center gap-2" role="alert">
+            <span id="pErrorTexto"></span>
+            <button type="button" id="pReintentar" class="btn btn-danger btn-sm">Intentar otra vez</button>
+        </div>
+
+        <!-- ESTADO: contador y filtros activos (Se mantiene igual) -->
+        <div id="pEstado" class="d-flex flex-wrap align-items-center gap-2 mb-3" role="status" aria-live="polite"></div>
+
+        <!-- TARJETAS (Se mantienen exactamente como estaban) -->
+        <div class="row g-4" id="pLista"></div>
+
+        <!-- SIN RESULTADOS (Se mantiene igual) -->
+        <div id="pVacio" class="text-center py-5 d-none">
+            <h2 class="h5 fw-semibold" id="pVacioTitulo"></h2>
+            <p class="text-body-secondary" id="pVacioTexto"></p>
+            <button type="button" id="pVerTodos" class="btn btn-success d-none">Ver todos los avisos</button>
+        </div>
+
+    </div>
+
+    <!-- MODAL: detalles + mapa (Se mantiene exactamente igual) -->
+    <div class="modal fade" id="modalMascota" tabindex="-1" aria-labelledby="titulo-modal" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content border-0 shadow rounded-3 overflow-hidden">
+
+                <div class="modal-header">
+                    <div>
+                        <h2 class="modal-title h5 fw-bold mb-1 titulo-serif" id="titulo-modal"></h2>
+                        <small class="text-body-secondary" id="modalSubtitulo"></small>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar detalles"></button>
+                </div>
+
+                <div class="modal-body p-0">
+                    <p class="p-3 mb-0 border-bottom d-none" id="modalDescripcion"></p>
+                    <p class="px-3 pt-3 pb-1 mb-0 d-none" id="modalContacto"></p>
+                    <p class="px-3 pt-3 pb-2 mb-0 fw-semibold">Último lugar donde se vio</p>
+                    <div id="modalMapa" style="height: 360px; width: 100%;" class="d-none"></div>
+                    <div id="modalSinMapa" class="alert alert-warning mx-3 d-none" role="alert">
+                        Este aviso no trae la ubicación. Copia el contacto y pregunta a su familia dónde se perdió.
+                    </div>
+                </div>
+
+                <div class="modal-footer flex-wrap justify-content-between">
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" id="btnCopiar" class="btn btn-success d-none">Copiar contacto de la familia</button>
+                        <a id="btnComoLlegar" class="btn btn-outline-secondary d-none" href="#"
+                           target="_blank" rel="noopener noreferrer">
+                            Cómo llegar<span class="visually-hidden"> (se abre en una pestaña nueva)</span>
+                        </a>
+                    </div>
+                    <button type="button" class="btn btn-link text-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</section>
+<script src="../js/perdidos.js" defer></script>

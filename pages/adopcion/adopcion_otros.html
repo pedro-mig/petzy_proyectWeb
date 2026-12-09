@@ -1,0 +1,120 @@
+<section id="adopcionOtros" class="py-5" data-init="iniciarAdopcionOtros">
+
+    <style>
+        #adopcionOtros {
+            --ad-verde: #3F6655;
+            --ad-verde-oscuro: #2f4f40;
+            --ad-suave: #e9f0ec;
+            --ad-tinta: #1c2a23;
+            --ad-gris: #5b6862;
+            --ad-linea: #dbe4df;
+            color: var(--ad-tinta);
+        }
+        #adopcionOtros a:focus-visible,
+        #adopcionOtros button:focus-visible,
+        #adopcionOtros input:focus-visible {
+            outline: 3px solid #0d6efd; outline-offset: 2px;
+        }
+        #adopcionOtros .ad-eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ad-verde); margin: 0 0 .5rem; }
+        #adopcionOtros .ad-titulo { font-size: clamp(1.75rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.12; margin: 0 0 .75rem; }
+        #adopcionOtros .ad-intro { max-width: 60ch; color: var(--ad-gris); margin: 0; }
+        #adopcionOtros .ad-herramientas { border-top: 1px solid var(--ad-linea); border-bottom: 1px solid var(--ad-linea); padding: 1.25rem 0 1.4rem; margin: 2rem 0 1.25rem; }
+        #adopcionOtros .ad-busqueda { position: relative; }
+        #adopcionOtros .ad-busqueda .ad-icono { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); color: var(--ad-gris); pointer-events: none; }
+        #adopcionOtros .ad-busqueda .form-control { padding: .7rem 2.75rem .7rem 2.6rem; border-color: var(--ad-linea); border-radius: 10px; }
+        #adopcionOtros .ad-busqueda .form-control:focus { border-color: var(--ad-verde); box-shadow: 0 0 0 .2rem rgba(63,102,85,.18); }
+        #adopcionOtros .ad-borrar { position: absolute; right: .35rem; top: 50%; transform: translateY(-50%); }
+        #adopcionOtros .ad-filtros { display: flex; flex-wrap: wrap; gap: 0 2.5rem; }
+        #adopcionOtros .ad-grupo-titulo { font-size: .8125rem; font-weight: 600; color: var(--ad-gris); margin: 1.1rem 0 .5rem; }
+        #adopcionOtros .ad-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+        #adopcionOtros .ad-chip { background: #fff; border: 1px solid var(--ad-linea); color: var(--ad-tinta); border-radius: 999px; padding: .35rem .9rem; font-size: .875rem; line-height: 1.3; transition: border-color .15s, background-color .15s, color .15s; }
+        #adopcionOtros .ad-chip:hover { border-color: var(--ad-verde); }
+        #adopcionOtros .ad-chip[aria-pressed="true"] { background: var(--ad-verde); border-color: var(--ad-verde); color: #fff; }
+        #adopcionOtros .ad-chip small { opacity: .7; margin-left: .25rem; }
+        #adopcionOtros .ad-estado-sistema { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; min-height: 2rem; margin-bottom: 1rem; color: var(--ad-gris); font-size: .9375rem; }
+        #adopcionOtros .ad-card { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid var(--ad-linea); border-radius: 14px; overflow: hidden; transition: border-color .15s; }
+        #adopcionOtros .ad-card:hover { border-color: #b7cbc0; }
+        #adopcionOtros .ad-foto-wrap { position: relative; aspect-ratio: 4 / 3; background: var(--ad-suave); }
+        #adopcionOtros .ad-foto { display: block; width: 100%; height: 100%; object-fit: cover; }
+        #adopcionOtros .ad-foto--vacia { display: flex; align-items: center; justify-content: center; font-size: 3.5rem; font-weight: 600; color: var(--ad-verde); background: var(--ad-suave); }
+        #adopcionOtros .ad-card--adoptado .ad-foto { filter: grayscale(.85); opacity: .75; }
+        #adopcionOtros .ad-estado { position: absolute; top: .75rem; left: .75rem; font-weight: 600; letter-spacing: .01em; }
+        #adopcionOtros .ad-cuerpo { flex: 1; display: flex; flex-direction: column; padding: 1.15rem 1.25rem 1.25rem; }
+        #adopcionOtros .ad-nombre { font-size: 1.2rem; font-weight: 650; letter-spacing: -.01em; margin: 0 0 .15rem; }
+        #adopcionOtros .ad-resumen { color: var(--ad-gris); font-size: .9375rem; margin: 0 0 .75rem; }
+        #adopcionOtros .ad-datos { list-style: none; padding: 0; margin: 0 0 .75rem; display: grid; gap: .3rem; font-size: .9rem; color: var(--ad-gris); }
+        #adopcionOtros .ad-meta { display: flex; align-items: flex-start; gap: .5rem; }
+        #adopcionOtros .ad-meta .ad-icono { flex: none; margin-top: .12rem; color: var(--ad-verde); }
+        #adopcionOtros .ad-desc { font-size: .9375rem; margin: 0 0 .25rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        #adopcionOtros .ad-desc--abierta { display: block; -webkit-line-clamp: unset; overflow: visible; }
+        #adopcionOtros .ad-leer { align-self: flex-start; color: var(--ad-verde-oscuro); font-size: .875rem; font-weight: 600; text-underline-offset: 3px; }
+        #adopcionOtros .ad-acciones { margin-top: auto; padding-top: 1rem; }
+        #adopcionOtros .ad-nota { font-size: .8125rem; color: var(--ad-gris); margin: .5rem 0 0; }
+        #adopcionOtros .ad-contacto { margin-top: 1rem; padding: 1rem; background: var(--ad-suave); border-radius: 10px; font-size: .9rem; }
+        #adopcionOtros .ad-contacto-nombre { font-weight: 650; margin: 0 0 .15rem; }
+        #adopcionOtros .ad-contacto p { margin: 0 0 .75rem; }
+        #adopcionOtros .ad-contacto-botones { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+        #adopcionOtros .ad-contacto .btn { display: inline-flex; align-items: center; gap: .4rem; border-radius: 8px; }
+        #adopcionOtros .ad-enlace { color: var(--ad-verde-oscuro); font-weight: 600; text-underline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            #adopcionOtros .ad-card, #adopcionOtros .ad-chip { transition: none; }
+        }
+    </style>
+
+    <div class="container">
+
+        <header>
+            <p class="ad-eyebrow">Adopción</p>
+            <h2 class="ad-titulo">Otros animales listos para encontrar familia</h2>
+            <p class="ad-intro">
+            Conejos, aves, hámsters y otras especies con foto, raza, edad y sexo, para que empieces a conectar con ellos desde antes de su primer encuentro.
+            </p>
+        </header>
+
+        <div class="ad-herramientas" role="region" aria-label="Buscar y filtrar">
+            <form role="search" onsubmit="return false">
+                <label for="otrBuscador" class="visually-hidden">Buscar animal</label>
+                <div class="ad-busqueda">
+                    <svg class="ad-icono" viewBox="0 0 24 24" width="18" height="18"
+                         fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="6.5"/>
+                        <path d="M16 16l4.5 4.5"/>
+                    </svg>
+                    <input id="otrBuscador" type="search" class="form-control"
+                           placeholder="Buscar por especie, nombre, raza o descripción (pulsa / para buscar)"
+                           autocomplete="off">
+                    <button type="button" id="otrBorrar"
+                            class="ad-borrar btn btn-sm btn-link text-secondary text-decoration-none d-none"
+                            aria-label="Borrar búsqueda">×</button>
+                </div>
+            </form>
+
+            <div class="ad-filtros">
+                <div id="otrGrupoEstado"></div>
+                <div id="otrGrupoSexo"></div>
+            </div>
+        </div>
+
+        <div class="ad-estado-sistema">
+            <span id="otrEstado" role="status" aria-live="polite"></span>
+            <button type="button" id="otrLimpiar" class="btn btn-link btn-sm p-0 d-none">Quitar filtros</button>
+        </div>
+
+        <div id="otrError" class="alert alert-danger d-none flex-wrap justify-content-between align-items-center gap-2" role="alert">
+            <span>No pudimos cargar los animales. Revisa tu conexión e inténtalo de nuevo.</span>
+            <button type="button" id="otrReintentar" class="btn btn-danger btn-sm">Reintentar</button>
+        </div>
+
+        <ul class="list-unstyled row g-4 row-cols-1 row-cols-sm-2 row-cols-lg-3 mb-0" id="otrLista"></ul>
+
+        <div id="otrVacio" class="text-center py-5 d-none">
+            <p class="h5" id="otrVacioTitulo"></p>
+            <p class="text-body-secondary" id="otrVacioTexto"></p>
+            <button type="button" id="otrVerTodos" class="btn btn-success d-none">Ver todos los animales</button>
+        </div>
+
+    </div>
+</section>
+
+<script src="./../../js/adopcion_otros.js" defer></script>

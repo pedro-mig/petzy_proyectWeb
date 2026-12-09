@@ -1,0 +1,104 @@
+<section id="formularioPerdida" class="py-5" data-init="iniciarFormularioPerdida">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+
+                        <h1 class="h3 text-center mb-2">Registrar mascota perdida</h1>
+                        <p class="text-center text-muted mb-4">
+                            Completa los datos para publicar el aviso.
+                        </p>
+
+                        <div id="fpError" class="alert alert-danger d-none"></div>
+                        <div id="fpExito" class="alert alert-success d-none"></div>
+
+                        <form id="formPerdida" novalidate>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="fpNombre">Nombre</label>
+                                <input type="text" class="form-control" id="fpNombre" name="nombre" required>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-6">
+                                    <label class="form-label" for="fpTipo">Tipo</label>
+                                    <select class="form-select" id="fpTipo" name="tipo" required>
+                                        <option value="">Selecciona</option>
+                                        <option>Perro</option>
+                                        <option>Gato</option>
+                                        <option>Otro</option>
+                                    </select>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label" for="fpSexo">Sexo</label>
+                                    <select class="form-select" id="fpSexo" name="sexo" required>
+                                        <option value="">Selecciona</option>
+                                        <option>Macho</option>
+                                        <option>Hembra</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="fpRaza">Raza</label>
+                                <input type="text" class="form-control" id="fpRaza" name="raza" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="fpFecha">Fecha en que se perdió</label>
+                                <input type="date" class="form-control" id="fpFecha" name="fecha_perdida" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="fpContacto">Teléfono de contacto</label>
+                                <input type="tel" class="form-control" id="fpContacto" name="contacto"
+                                       inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required>
+                                <small class="text-muted">10 dígitos. Será visible para quien encuentre a tu mascota.</small>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="fpDescripcion">Descripción</label>
+                                <textarea class="form-control" id="fpDescripcion" name="descripcion"
+                                          rows="4" required
+                                          placeholder="Color, señas, collar, lugar donde se perdió..."></textarea>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Última ubicación</label>
+                                <p class="text-muted small mb-2">
+                                    Usa tu ubicación actual o haz clic en el mapa.
+                                </p>
+
+                                <button type="button" class="btn btn-outline-success w-100 mb-3" id="fpGeo">
+                                    Usar mi ubicación actual
+                                </button>
+
+                                <div id="fpMapa" style="height:350px;width:100%;border-radius:8px"></div>
+
+                                <input type="hidden" name="latitud"  id="fpLat" value="">
+                                <input type="hidden" name="longitud" id="fpLng" value="">
+
+                                <p class="small text-muted mt-2 mb-0" id="fpCoords">Sin ubicación seleccionada.</p>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label" for="fpImagen">Foto de tu mascota</label>
+                                <input type="file" class="form-control" id="fpImagen" name="imagen"
+                                       accept="image/jpeg,image/png,image/webp,image/gif" required>
+                                <small class="text-muted">Máximo 5 MB.</small>
+                            </div>
+
+                            <button type="submit" class="btn btn-success w-100" id="fpSubmit">
+                                Publicar mascota perdida
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script src="../../js/formularioPerdida.js" defer></script>

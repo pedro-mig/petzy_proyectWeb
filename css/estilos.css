@@ -1,0 +1,109 @@
+body {
+    background: #ffffff;
+    color: #26332D;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.contenido-color {
+    background: #d6d6d6;
+    padding-bottom: 3rem;
+}
+
+#contenido {
+    flex: 1;
+}
+
+.card {
+    background: white;
+}
+
+.nav-link:hover {
+    color: #3F6655 !important;
+}
+
+.card {
+    border: none;
+}
+
+.btn-accion{
+    background: #3F6655; 
+    color: rgb(255, 255, 255);
+}
+
+    .flecha {
+        float: right;
+        font-size: 24px;
+        line-height: 18px;
+        transition: transform 0.2s;
+    }
+
+    .btn[aria-expanded="true"] .flecha {
+        transform: rotate(-90deg);
+    } 
+/* ==========================================
+   PERFIL DE USUARIO
+========================================== */
+
+#perfilPage .card {
+    border: 1px solid #e8e8e8;
+}
+
+#perfilPage .form-control {
+    padding: 10px 12px;
+    border-radius: 6px;
+}
+
+#perfilPage .form-control:focus {
+    border-color: #3F6655;
+    box-shadow: 0 0 0 0.2rem rgba(63, 102, 85, 0.15);
+}
+
+#perfilPage .nav-link {
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+#perfilPage .nav-link:not(.active):hover {
+    background-color: #f1f4f1;
+}
+
+#perfilPage .btn-accion {
+    background-color: #3F6655;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+}
+
+#perfilPage .btn-accion:hover {
+    background-color: #304e40;
+    color: white;
+}
+
+#perfilPage .btn-accion:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Fondo del cuadro de búsqueda (reposo) */
+#buscarMascota {
+    background-color: #efe9d6; /* cámbialo por el color que quieras */
+    border-color: #3F6655;
+    color: #26332D;
+}
+
+/* Cuando está seleccionado (foco) */
+#buscarMascota:focus {
+    background-color: #e4ddc4;
+    border-color: #3F6655;
+    box-shadow: 0 0 0 0.2rem rgba(63, 102, 85, 0.25);
+    color: #26332D;
+}
+
+/* Placeholder */
+#buscarMascota::placeholder {
+    color: #6b7a72;
+}
+

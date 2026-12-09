@@ -1,0 +1,39 @@
+<div class="container-fluid py-4" id="administrarPage">
+
+    <div class="row g-4">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="col-12 col-md-3 col-xl-2">
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <p class="text-uppercase small fw-semibold text-secondary mb-3">
+                        Administrar
+                    </p>
+
+                    <div id="adminMenu" class="nav nav-pills flex-column gap-1"></div>
+
+                    <hr>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary btn-sm w-100"
+                        onclick="cargarPaginaProtegida('pages/perfil.html'); return false;"
+                    >
+                        ← Volver al perfil
+                    </button>
+
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO -->
+        <main class="col-12 col-md-9 col-xl-10" id="adminContenido"></main>
+
+    </div>
+
+</div>
+
+    <script src="../js/administrar.js" defer></script>

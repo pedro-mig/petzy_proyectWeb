@@ -1,0 +1,284 @@
+<style>
+    /* Adopciones, compras y ventas dentro del perfil (Bootstrap 5.3.8 + ajustes mínimos) */
+    #perfilPage .solp-tarjeta,
+    #perfilPage .ped-tarjeta {
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        box-shadow: none;
+    }
+    #perfilPage details > summary { cursor: pointer; }
+
+    /* Adopciones */
+    #perfilPage .solp-foto {
+        width: 64px;
+        height: 64px;
+        flex-shrink: 0;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+    #perfilPage .solp-foto--inicial {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e9ecef;
+        color: #3F6655;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+    #perfilPage .solp-contacto {
+        margin-top: 1rem;
+        padding: .75rem 1rem;
+        background: #f4f6f5;
+        border-left: 3px solid #3F6655;
+    }
+    #perfilPage .solp-contacto p { margin: 0 0 .25rem; }
+    #perfilPage .solp-subtitulo,
+    #perfilPage .ped-subtitulo {
+        margin: 1.25rem 0 .25rem;
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        color: #6c757d;
+    }
+    #perfilPage .solp-seguimiento .list-group-item {
+        background: transparent;
+        border-color: #e5e8e7;
+    }
+    #perfilPage .solp-persona {
+        margin-bottom: .75rem;
+        padding: 1rem;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+    }
+    #perfilPage .solp-confirmar,
+    #perfilPage .ped-confirmar {
+        margin-top: 1rem;
+        padding: .75rem 1rem;
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+    }
+
+    /* Compras y ventas */
+    #perfilPage .ped-total {
+        margin-top: .25rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #26332D;
+    }
+    #perfilPage .ped-contador {
+        margin-left: .15rem;
+        opacity: .7;
+    }
+    #perfilPage .ped-parte {
+        margin-top: 1.25rem;
+        padding: .75rem 1rem;
+        background: #f4f6f5;
+        border-left: 3px solid #3F6655;
+    }
+    #perfilPage .ped-parte-titulo {
+        margin: 0;
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        color: #6c757d;
+    }
+    #perfilPage .ped-parte-nombre {
+        margin: 0 0 .25rem;
+        font-weight: 600;
+    }
+    #perfilPage .ped-tabla thead th {
+        font-size: .75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: #6c757d;
+    }
+    #perfilPage .ped-tabla tfoot th { border-bottom-width: 0; }
+
+    /* Avance del pedido */
+    #perfilPage .ped-pasos {
+        display: flex;
+        margin: 1.25rem 0 0;
+        padding: 0;
+        list-style: none;
+    }
+    #perfilPage .ped-paso {
+        position: relative;
+        flex: 1;
+        text-align: center;
+        font-size: .8rem;
+        color: #6c757d;
+    }
+    #perfilPage .ped-paso::before {
+        content: "";
+        position: absolute;
+        top: 7px;
+        left: -50%;
+        width: 100%;
+        height: 2px;
+        background: #dee2e6;
+    }
+    #perfilPage .ped-paso:first-child::before { display: none; }
+    #perfilPage .ped-paso-punto {
+        position: relative;
+        z-index: 1;
+        display: block;
+        width: 16px;
+        height: 16px;
+        margin: 0 auto .25rem;
+        background: #fff;
+        border: 2px solid #ced4da;
+        border-radius: 50%;
+    }
+    #perfilPage .ped-paso--listo::before,
+    #perfilPage .ped-paso--actual::before { background: #3F6655; }
+    #perfilPage .ped-paso--listo .ped-paso-punto {
+        background: #3F6655;
+        border-color: #3F6655;
+    }
+    #perfilPage .ped-paso--actual { color: #26332D; font-weight: 600; }
+    #perfilPage .ped-paso--actual .ped-paso-punto {
+        border-color: #3F6655;
+        box-shadow: 0 0 0 3px rgba(63, 102, 85, .2);
+    }
+</style>
+
+<div class="container py-5" id="perfilPage">
+
+    <div class="row g-4">
+
+        <!-- MENÚ LATERAL -->
+        <div class="col-12 col-md-4 col-lg-3">
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <p class="text-uppercase small fw-semibold text-secondary mb-2">
+                        Mi cuenta
+                    </p>
+
+                    <span id="perfilRol" class="badge bg-success mb-3">
+                        Cargando...
+                    </span>
+
+                    <div class="nav nav-pills flex-column gap-1">
+
+                        <button type="button" class="nav-link active text-start"
+                                style="background: #3F6655;"
+                                data-perfil-vista="datos">
+                            Datos del perfil
+                        </button>
+
+                        <button type="button" class="nav-link text-start"
+                                style="color: #26332D;"
+                                data-perfil-vista="enviadas">
+                            Mis solicitudes de adopción
+                        </button>
+
+                        <button type="button" id="perfilNavRecibidas"
+                                class="nav-link text-start"
+                                style="color: #26332D;"
+                                data-perfil-vista="recibidas">
+                            Solicitudes recibidas
+                            <span id="perfilNavRecibidasContador"
+                                  class="badge text-bg-danger ms-1 d-none"></span>
+                        </button>
+
+                        <!-- COMPRAS (siempre visible) -->
+                        <button type="button" class="nav-link text-start"
+                                style="color: #26332D;"
+                                data-perfil-vista="compras">
+                            Mis compras
+                        </button>
+
+                        <!-- VENTAS (solo organización / admin, lo muestra pedidos_perfil.js) -->
+                        <button type="button" id="perfilNavVentas"
+                                class="nav-link text-start d-none"
+                                style="color: #26332D;"
+                                data-perfil-vista="ventas">
+                            Mis ventas
+                            <span id="perfilNavVentasContador"
+                                  class="badge text-bg-danger ms-1 d-none"></span>
+                        </button>
+
+                        <a href="#"
+                           onclick="window.seccionInicialAdmin = 'adopcion'; cargarPaginaProtegida('pages/administrar.html'); return false;"
+                           class="nav-link text-start"
+                           style="color: #26332D;">
+                            Mis adopciones
+                        </a>
+
+                        <a href="#"
+                           onclick="cargarPaginaProtegida('pages/administrar.html'); return false;"
+                           class="nav-link text-start"
+                           style="color: #26332D;">
+                            Administrar
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- CONTENIDO -->
+        <div class="col-12 col-md-8 col-lg-9">
+
+            <!-- DATOS DEL PERFIL -->
+            <div id="perfilVistaDatos">
+                <div class="card shadow-sm p-4">
+                    <h3 class="mb-4">Datos del perfil</h3>
+                    <form id="formPerfil">
+                        <div id="perfilError" class="alert alert-danger d-none"></div>
+                        <div id="perfilMensaje" class="alert alert-success d-none"></div>
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label for="perfilNombre" class="form-label">Nombre</label>
+                                <input type="text" class="form-control" id="perfilNombre" name="nombre" maxlength="255" required>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="perfilApellidos" class="form-label">Apellidos</label>
+                                <input type="text" class="form-control" id="perfilApellidos" name="apellidos" maxlength="255" required>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="perfilTelefono" class="form-label">Teléfono</label>
+                                <input type="tel" class="form-control" id="perfilTelefono" name="telefono"
+                                       inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="perfilEmail" class="form-label">Correo</label>
+                                <input type="email" class="form-control" id="perfilEmail" disabled>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-accion" id="btnGuardarPerfil">
+                                Guardar cambios
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ADOPCIONES: mis solicitudes y solicitudes recibidas (lo pinta js/adopciones_perfil.js) -->
+            <div id="perfilAdopciones" class="d-none"></div>
+
+            <!-- COMPRAS (lo pinta js/pedidos_perfil.js) -->
+            <div id="perfilCompras" class="d-none"></div>
+
+            <!-- VENTAS (lo pinta js/pedidos_perfil.js) -->
+            <div id="perfilVentas" class="d-none"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/perfil.js" defer></script>
+<script src="../js/adopciones_perfil.js" defer></script>
+<script src="../js/perfil_vistas.js" defer></script>
+<script src="../js/pedidos_perfil.js" defer></script>
